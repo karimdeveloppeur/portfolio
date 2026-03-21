@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karim — Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;600;700&family=Space+Grotesk&family=Lora&family=Montserrat&family=Oswald:wght@700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+</head>
+
+<body class="intro-active">
+    <div class="cursor-glow"></div>
+
+    <!-- Intro Sequence -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div id="wakeup-container" class="wakeup-container">
+            <div class="lumo-sunrise-halo">
+                <div class="layer layer-1"></div>
+                <div class="layer layer-2"></div>
+                <div class="layer layer-3"></div>
+            </div>
+            <div class="dream-bubble" id="dream-bubble">Zzz</div>
+            <div id="lumo-character" class="lumo-character">
+                <div class="lumo-eyes">
+                    <div class="lumo-eye"></div>
+                    <div class="lumo-eye"></div>
+                </div>
+                <div class="lumo-mouth"></div>
+            </div>
+            <div id="chat-bubble-container" class="chat-bubble-container">
+                <div class="chat-bubble">
+                    <div id="chat-content">
+                        <div id="typing-indicator" class="typing-dots"><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button id="enter-button" class="enter-button">Commencez</button>
+    </div>
+
+
+
+    <!-- Persistent Corner Lumo -->
+    <div id="corner-lumo" class="corner-lumo">
+        <div class="lumo-eyes">
+            <div class="lumo-eye">
+                <div class="lumo-pupil"></div>
+            </div>
+            <div class="lumo-eye">
+                <div class="lumo-pupil"></div>
+            </div>
+        </div>
+        <div class="lumo-mouth"></div>
+    </div>
+
+    <main>
+        <!-- Desktop Slide-Down Navigation (charte portfolio) -->
+        <nav id="desktop-nav" class="desk-nav hidden md:flex fixed top-0 left-0 right-0 z-50 justify-center pt-4 px-4 pointer-events-none transform -translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-label="Navigation principale">
+            <div class="desk-nav__bar pointer-events-auto">
+                <a href="#hero" class="desk-nav__brand">
+                    <span class="desk-nav__brand-mark" aria-hidden="true"></span>
+                    <span class="desk-nav__brand-text">Karim</span>
+                </a>
+                <div class="desk-nav__cluster" role="menubar">
+                    <a href="#hero" class="desk-nav__link" role="menuitem">Home</a>
+                    <a href="#about" class="desk-nav__link" role="menuitem">About</a>
+                    <a href="#services" class="desk-nav__link" role="menuitem">Services</a>
+                    <a href="#projects" class="desk-nav__link" role="menuitem">Projects</a>
+                </div>
+                <a href="#contact" class="desk-nav__cta">
+                    <span class="desk-nav__cta-glow" aria-hidden="true"></span>
+                    Contact
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex flex-col justify-center p-4 sm:p-8 overflow-hidden hero-immersive">
+            <div class="hero-ambient-glow" aria-hidden="true"></div>
+            <div class="hero-film-grain" aria-hidden="true"></div>
+            <!-- Corner Decorations & Socials/Email -->
+            <div class="absolute inset-0 pointer-events-none z-10">
+                <!-- Mobile-only corners -->
+                <div class="absolute top-8 left-8 w-16 h-16 border-l-2 border-t-2 border-blue-700 md:hidden"></div>
+                <div class="absolute bottom-8 right-8 w-16 h-16 border-r-2 border-b-2 border-blue-700 md:hidden"></div>
+
+                <!-- Desktop-only: Top Left & Socials -->
+                <div class="absolute top-8 left-8 w-auto h-16 pointer-events-auto hidden md:flex items-start">
+                    <div class="absolute top-0 left-0 w-16 h-16 border-l-2 border-t-2 border-blue-700"></div>
+                    <div class="flex gap-4 pl-20 pt-2 text-gray-400 text-2xl">
+                        <a href="#" class="social-icon-link"><i class="ri-github-fill"></i></a>
+                        <a href="#" class="social-icon-link"><i class="ri-linkedin-fill"></i></a>
+                        <a href="#" class="social-icon-link"><i class="ri-twitter-fill"></i></a>
+                    </div>
+                </div>
+
+                <!-- Desktop-only: Bottom Left -->
+                <div class="absolute bottom-8 left-8 w-16 h-16 border-l-2 border-b-2 border-blue-700 hidden md:block"></div>
+
+                <!-- Desktop-only: Bottom Right & Email -->
+                <div class="absolute bottom-8 right-8 h-48 w-16 hidden md:flex justify-end items-end pointer-events-auto">
+                    <div class="absolute bottom-0 right-0 w-16 h-16 border-r-2 border-b-2 border-blue-700"></div>
+                    <div class="absolute bottom-24 right-[-40px] h-px w-24 bg-blue-700 transform rotate-90">
+                        <a href="mailto:abdoukarimdiagne95@gmail.com" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-black px-2 text-gray-400 hover:text-blue-400 transition-colors text-sm">
+                            abdoukarimdiagne95@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div id="hero-parallax-content" class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start h-full flex-grow">
+                <!-- Left Column: Text Content -->
+                <div class="flex flex-col justify-center items-center md:items-start h-full py-8 z-10 text-center md:text-left hero-copy-column">
+                    <p class="hero-hook hero-reveal-item" data-reveal-order="0">Et si votre prochain produit web était déjà une expérience qu’on n’oublie pas ?</p>
+                    <h1 id="hero-main-text" class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-gray-100 mb-5 md:mb-6 tracking-tight hero-reveal-item" data-reveal-order="1" style="font-family: 'Chakra Petch', sans-serif;">
+                        <span id="hero-static-text"></span><span id="hero-dynamic-text" class="gradient-text"></span><span id="hero-cursor" class="hero-cursor-interactive" title="Trois clics : copier le lien du portfolio">_</span>
+                    </h1>
+                    <p id="hero-description-text" class="text-base sm:text-lg md:text-xl text-gray-300 max-w-lg mb-8 leading-relaxed hero-reveal-item hero-description-premium" data-reveal-order="2">Je conçois des interfaces nettes, des parcours fluides et des produits qui marquent — du prototype à l’émotion au scroll.</p>
+                    <div class="hero-cta-row hero-reveal-item" data-reveal-order="3">
+                        <a href="#about" id="hero-magnetic-cta" class="hero-cta-primary magnetic-target"><span class="magnetic-inner">Découvrir le parcours</span></a>
+                        <button type="button" id="hero-scroll-cue" class="hero-scroll-cue" aria-label="Faire défiler vers la section À propos">
+                            <span class="hero-scroll-cue-mouse" aria-hidden="true"></span>
+                            <span class="hero-scroll-cue-label">Explorer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: High-Fidelity Desk Scene (Final) -->
+                <div class="hidden md:flex relative w-full md:h-full items-start justify-center pt-8 hero-desk-column hero-reveal-item" data-reveal-order="4">
+                    <div class="w-full h-full scale-100 md:scale-150" style="perspective: 1500px;">
+                        <!-- Scene Container -->
+                        <div class="relative w-full h-full transform-style-3d">
+
+                            <!-- Halo Effect -->
+                            <div class="absolute bottom-[20%] inset-x-1/4 h-1/4 bg-blue-700/20 blur-3xl rounded-full"></div>
+
+                            <!-- Desk -->
+                            <div class="absolute bottom-[30%] left-[5%] right-[5%] h-10 bg-gradient-to-b from-gray-700 to-gray-800 transform rotate-x-[65deg] rounded-lg shadow-2xl">
+                                <div class="absolute inset-0 bg-black/10 rounded-lg"></div>
+                            </div>
+                            <div class="absolute bottom-[12%] left-[15%] w-8 h-[18%] bg-gray-800 transform rotate-x-[65deg] rounded-t-sm shadow-inner"></div>
+                            <div class="absolute bottom-[12%] right-[15%] w-8 h-[18%] bg-gray-800 transform rotate-x-[65deg] rounded-t-sm shadow-inner"></div>
+
+                            <!-- MacBook (centré sur la table) -->
+                            <div class="group/mac absolute left-1/2 -translate-x-1/2 bottom-[35%] w-[50%] h-[22%] transform-style-3d scale-110">
+                                <!-- Lumo Hover Effect (Upgraded) -->
+                                <div class="hover-lumo-container">
+                                    <div class="hover-lumo">
+                                        <div class="headset">
+                                            <div class="headset-band"></div>
+                                            <div class="headset-earpiece left"></div>
+                                            <div class="headset-earpiece right"></div>
+                                        </div>
+                                        <div class="lumo-eyes">
+                                            <div class="lumo-eye">
+                                                <div class="lumo-pupil"></div>
+                                            </div>
+                                            <div class="lumo-eye">
+                                                <div class="lumo-pupil"></div>
+                                            </div>
+                                        </div>
+                                        <div class="lumo-mouth"></div>
+                                    </div>
+                                </div>
+                                <!-- Stand -->
+                                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[40%] h-1 bg-gradient-to-t from-gray-600 to-gray-500 transform rotate-x-[70deg] translate-z-[-25px] rounded-sm"></div>
+                                <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-6 bg-gray-600 transform translate-z-[-15px] rotate-x-[70deg]"></div>
+                                <!-- Screen Body -->
+                                <div class="absolute bottom-6 left-0 w-full h-full bg-gradient-to-b from-gray-800 to-gray-900 border border-gray-600 rounded-xl p-1 shadow-2xl">
+                                    <!-- Screen -->
+                                    <div class="relative w-full h-full bg-gradient-to-br from-gray-200 via-gray-100 to-gray-200 rounded-lg overflow-hidden transform-style-3d">
+
+                                        <!-- macOS Menu Bar -->
+                                        <div class="absolute top-0 left-0 right-0 h-2 bg-gray-50/95 backdrop-blur-xl border-b border-gray-200/80 flex items-center px-1 z-30">
+                                            <!-- Menu Items -->
+                                            <div class="flex items-center gap-1.5 text-gray-800">
+                                                <div style="font-size: 0.25rem; line-height: 1; font-weight: 500;">Xcode</div>
+                                                <div style="font-size: 0.25rem; line-height: 1;">File</div>
+                                                <div style="font-size: 0.25rem; line-height: 1;">Edit</div>
+                                                <div style="font-size: 0.25rem; line-height: 1;">View</div>
+                                            </div>
+                                            <div class="flex-1"></div>
+                                            <!-- Menu Bar Icons & Time -->
+                                            <div class="flex items-center gap-1">
+                                                <div class="w-1 h-1 bg-gray-600 rounded-full"></div>
+                                                <div class="w-1 h-1 bg-gray-600 rounded-full"></div>
+                                                <div class="w-1 h-1 bg-gray-600 rounded-full"></div>
+                                                <div id="mac-clock" style="font-size: 0.25rem; color: #374151; font-weight: 500;"></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Xcode Window (Fullscreen) -->
+                                        <div class="group/xcode absolute top-2 left-0 w-full h-full bg-gray-800 flex transform-style-3d transition-all duration-300 group-hover/mac:scale-[1.01] shadow-2xl">
+
+                                            <!-- Xcode Sidebar -->
+                                            <div class="w-[20%] bg-gray-700/90 border-r border-gray-600/50 flex flex-col">
+                                                <!-- Sidebar Header -->
+                                                <div class="h-3 bg-gray-750 border-b border-gray-600/50 flex items-center px-1">
+                                                    <div style="font-size: 0.2rem; color: #d1d5db;">Navigator</div>
+                                                </div>
+                                                <!-- File Tree -->
+                                                <div class="flex-1 p-1 space-y-0.5">
+                                                    <div class="flex items-center gap-1">
+                                                        <div class="w-0.5 h-0.5 bg-blue-400 rounded-full"></div>
+                                                        <div style="font-size: 0.2rem; color: #9ca3af;">index.html</div>
+                                                    </div>
+                                                    <div class="flex items-center gap-1">
+                                                        <div class="w-0.5 h-0.5 bg-yellow-400 rounded-full"></div>
+                                                        <div style="font-size: 0.2rem; color: #9ca3af;">style.css</div>
+                                                    </div>
+                                                    <div class="flex items-center gap-1">
+                                                        <div class="w-0.5 h-0.5 bg-green-400 rounded-full"></div>
+                                                        <div style="font-size: 0.2rem; color: #9ca3af;">script.js</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Main Code Editor -->
+                                            <div class="flex-1 bg-gray-900 flex flex-col">
+                                                <!-- Editor Tabs -->
+                                                <div class="h-2.5 bg-gray-800 border-b border-gray-600/50 flex items-center px-1">
+                                                    <div class="bg-gray-700 px-1 py-0.5 rounded-t text-white" style="font-size: 0.18rem;">index.html</div>
+                                                </div>
+
+                                                <!-- Code Content with Typewriter Effect -->
+                                                <div class="flex-1 p-1 font-mono text-left" style="font-size: 0.15rem; line-height: 1.2;">
+                                                    <div id="typewriter-code" class="text-gray-300"></div>
+                                                    <span id="cursor" class="inline-block w-0.5 h-3 bg-white animate-pulse" style="height: 0.18rem;"></span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Right Panel - Preview -->
+                                            <div class="w-[30%] bg-white border-l border-gray-600/50 flex flex-col">
+                                                <!-- Preview Header -->
+                                                <div class="h-2.5 bg-gray-100 border-b border-gray-200 flex items-center px-1">
+                                                    <div style="font-size: 0.18rem; color: #374151;">Live Preview</div>
+                                                </div>
+                                                <!-- Preview Content -->
+                                                <div class="flex-1 p-2 bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center">
+                                                    <div class="text-center space-y-1">
+                                                        <div id="welcome-text-preview" style="font-size: 0.3rem; font-weight: bold; color: #1f2937;">Bienvenue!</div>
+                                                        <div style="font-size: 0.15rem; color: #6b7280;">Mon Portfolio</div>
+                                                        <div class="w-8 h-0.5 bg-blue-400 rounded mx-auto"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- macOS Dock -->
+                                        <div class="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-3 px-1.5 flex items-center justify-center gap-1 bg-white/20 rounded-lg backdrop-blur-2xl border border-white/30 shadow-2xl z-40 transition-all duration-300 hover:scale-105">
+                                            <div class="group/dock-item relative">
+                                                <div class="w-2 h-2 rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg transition-all duration-300 group-hover/dock-item:scale-150 group-hover/dock-item:-translate-y-1.5"></div>
+                                            </div>
+                                            <div class="group/dock-item relative">
+                                                <div class="w-2 h-2 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg transition-all duration-300 group-hover/dock-item:scale-150 group-hover/dock-item:-translate-y-1.5 ring-1 ring-white/40"></div>
+                                            </div>
+                                            <div class="group/dock-item relative">
+                                                <div class="w-2 h-2 rounded-lg bg-gradient-to-br from-green-400 to-green-600 shadow-lg transition-all duration-300 group-hover/dock-item:scale-150 group-hover/dock-item:-translate-y-1.5"></div>
+                                            </div>
+                                            <div class="group/dock-item relative">
+                                                <div class="w-2 h-2 rounded-lg bg-gradient-to-br from-orange-400 to-red-500 shadow-lg transition-all duration-300 group-hover/dock-item:scale-150 group-hover/dock-item:-translate-y-1.5"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pile de livres (style bibliothèque, éloignée du MacBook) -->
+                            <div class="group absolute bottom-[35%] left-[12%] w-20 h-20 transform-style-3d scale-110">
+                                <div class="absolute bottom-0 left-0 w-10 h-16 transform-style-3d">
+                                    <div class="absolute bottom-0 left-0 w-3 h-12 bg-red-800 rounded-sm transform rotate-y-[-20deg] shadow-xl transition-all duration-400 group-hover:-translate-x-2 group-hover:rotate-y-[-30deg] group-hover:shadow-2xl"></div>
+                                    <div class="absolute bottom-0 left-3 w-3 h-14 bg-blue-800 rounded-sm shadow-xl transition-all duration-400 group-hover:scale-110 group-hover:-translate-y-1 group-hover:shadow-2xl"></div>
+                                    <div class="absolute bottom-0 left-6 w-3 h-12 bg-green-800 rounded-sm transform rotate-y-[15deg] shadow-xl transition-all duration-400 group-hover:translate-x-2 group-hover:rotate-y-[25deg] group-hover:shadow-2xl"></div>
+                                </div>
+                            </div>
+
+                            <!-- Plant (éloignée du MacBook avec plus de feuilles, sans sable visible) -->
+                            <div class="group absolute bottom-[35%] right-[10%] w-16 h-20 transform-style-3d scale-110">
+                                <div class="absolute bottom-0 w-12 h-8 bg-gradient-to-b from-stone-200 to-stone-400 rounded-t-xl transform rotate-x-[65deg] translate-z-[-10px] shadow-xl transition-all duration-400 group-hover:scale-110 group-hover:from-stone-100 group-hover:to-stone-300"></div>
+                                <div class="absolute bottom-6 left-5 w-1 h-8 bg-green-800 transform rotate-z-[5deg] transition-all duration-400 group-hover:rotate-z-[15deg] group-hover:bg-green-700"></div>
+                                <div class="absolute bottom-6 left-6 w-1 h-6 bg-green-800 transform rotate-z-[-10deg] transition-all duration-400 group-hover:rotate-z-[-20deg] group-hover:bg-green-700"></div>
+                                <div class="absolute bottom-10 left-1 w-6 h-6 bg-green-600 rounded-full transform rotate-z-[-45deg] [clip-path:polygon(50%_0%,_80%_10%,_100%_50%,_80%_90%,_50%_100%,_20%_90%,_0%_50%,_20%_10%)] transition-all duration-400 group-hover:rotate-z-[-60deg] group-hover:scale-125 group-hover:bg-green-500"></div>
+                                <div class="absolute bottom-9 left-6 w-5 h-5 bg-green-700 rounded-full transform rotate-z-[30deg] [clip-path:polygon(50%_0%,_80%_10%,_100%_50%,_80%_90%,_50%_100%,_20%_90%,_0%_50%,_20%_10%)] transition-all duration-400 group-hover:rotate-z-[50deg] group-hover:scale-115 group-hover:bg-green-600"></div>
+                                <div class="absolute bottom-12 left-3 w-7 h-7 bg-green-500 rounded-full transform rotate-z-[-20deg] [clip-path:polygon(50%_0%,_80%_10%,_100%_50%,_80%_90%,_50%_100%,_20%_90%,_0%_50%,_20%_10%)] transition-all duration-400 group-hover:scale-130 group-hover:-translate-y-2 group-hover:bg-green-400"></div>
+                                <div class="absolute bottom-8 left-8 w-4 h-4 bg-green-800 rounded-full transform rotate-z-[60deg] [clip-path:polygon(50%_0%,_80%_10%,_100%_50%,_80%_90%,_50%_100%,_20%_90%,_0%_50%,_20%_10%)] transition-all duration-400 group-hover:translate-x-2 group-hover:rotate-z-[80deg] group-hover:bg-green-700"></div>
+                                <div class="absolute bottom-11 left-7 w-6 h-6 bg-green-600 rounded-full transform rotate-z-[15deg] [clip-path:polygon(50%_0%,_80%_10%,_100%_50%,_80%_90%,_50%_100%,_20%_90%,_0%_50%,_20%_10%)] transition-all duration-400 group-hover:-translate-y-2 group-hover:scale-120 group-hover:bg-green-500"></div>
+                                <div class="absolute bottom-7 left-4 w-3 h-3 bg-green-700 rounded-full transform rotate-z-[-60deg] [clip-path:polygon(50%_0%,_80%_10%,_100%_50%,_80%_90%,_50%_100%,_20%_90%,_0%_50%,_20%_10%)] transition-all duration-400 group-hover:scale-140 group-hover:rotate-z-[-80deg] group-hover:bg-green-600"></div>
+                                <div class="absolute bottom-13 left-5 w-4 h-4 bg-green-500 rounded-full transform rotate-z-[45deg] [clip-path:polygon(50%_0%,_80%_10%,_100%_50%,_80%_90%,_50%_100%,_20%_90%,_0%_50%,_20%_10%)] transition-all duration-400 group-hover:rotate-z-[65deg] group-hover:translate-x-1 group-hover:bg-green-400"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="mt-8 mb-6 h-px w-20 bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent mx-auto"></div>
+        <section id="about" class="py-20 lg:py-32 relative overflow-hidden section-reveal">
+
+
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="container mx-auto px-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                        <!-- Colonne de la Photo (avec parallax) -->
+                        <div id="about-photo-container" class="lg:col-span-5">
+                            <div class="relative p-8">
+                                <!-- Corner decorations -->
+                                <div class="absolute top-0 left-0 w-24 h-24 border-l-2 border-t-2 border-blue-700/50"></div>
+                                <div class="absolute bottom-0 right-0 w-24 h-24 border-r-2 border-b-2 border-blue-700/50"></div>
+
+                                <img id="about-photo" class="relative w-full max-w-md mx-auto rounded-xl shadow-2xl object-cover aspect-[4/5]" src="./img/karim.webp" alt="Portrait de Karim" width="480" height="600" decoding="async" fetchpriority="high">
+                            </div>
+                        </div>
+
+                        <!-- Colonne de Texte (avec kinetic typography) -->
+                        <div class="lg:col-span-7">
+                            <h2 id="about-title" class="gradient-text text-4xl lg:text-5xl font-bold mb-8" style="font-family: 'Chakra Petch', sans-serif; transition: transform 0.5s ease-out, opacity 0.5s ease-out;">
+                                À propos de moi
+                            </h2>
+                            <div id="about-text-content" class="text-xl text-gray-300 space-y-4">
+                                <p class="about-line"><span>Je</span> <span>suis</span> <span>Karim,</span> <span>un</span> <span>développeur</span> <span>autodidacte</span> <span>originaire</span> <span>du</span> <span>Sénégal,</span> <span>animé</span> <span>par</span> <span>une</span> <span>curiosité</span> <span>insatiable</span> <span>pour</span> <span>la</span> <span>technologie.</span></p>
+                                <p class="about-line"><span>Aujourd'hui,</span> <span>je</span> <span>me</span> <span>considère</span> <span>comme</span> <span>un</span> <span>développeur</span> <span>Full-Stack,</span> <span>capable</span> <span>de</span> <span>naviguer</span> <span>avec</span> <span>aisance</span> <span>entre</span> <span>le</span> <span>back-end</span> <span>et</span> <span>le</span> <span>front-end.</span></p>
+                                <p class="about-line"><span>Ce</span> <span>qui</span> <span>me</span> <span>distingue,</span> <span>c'est</span> <span>mon</span> <span>œil</span> <span>pour</span> <span>le</span> <span>design.</span> <span>Je</span> <span>ne</span> <span>me</span> <span>contente</span> <span>pas</span> <span>d'écrire</span> <span>du</span> <span>code</span> <span>;</span> <span>je</span> <span>m'efforce</span> <span>de</span> <span>sculpter</span> <span>des</span> <span>interfaces</span> <span>intuitives.</span></p>
+                                <p class="about-line"><span>Mon</span> <span>but</span> <span>est</span> <span>de</span> <span>transformer</span> <span>vos</span> <span>idées</span> <span>en</span> <span>produits</span> <span>numériques</span> <span>percutants,</span> <span>où</span> <span>chaque</span> <span>interaction</span> <span>est</span> <span>pensée</span> <span>pour</span> <span>l'utilisateur.</span></p>
+                            </div>
+                            <div class="mt-8">
+                                <a href="#contact" id="about-contact-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition opacity-0">
+                                    Travaillons ensemble
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Ticker de technologies -->
+                    <div class="mt-24">
+                        <h3 class="text-center text-2xl font-semibold text-gray-400 mb-8">Mes Outils Préférés</h3>
+                        <div class="relative overflow-hidden">
+                            <div class="flex animate-marquee">
+                                <div class="flex items-center space-x-12 px-6">
+                                    <!-- Frontend -->
+                                    <i class="ri-html5-fill text-5xl text-orange-500"></i>
+                                    <i class="ri-css3-fill text-5xl text-blue-500"></i>
+                                    <i class="ri-javascript-fill text-5xl text-yellow-400"></i>
+                                    <i class="ri-typescript-fill text-5xl text-sky-600"></i>
+                                    <i class="ri-reactjs-fill text-5xl text-cyan-400"></i>
+                                    <i class="ri-vuejs-fill text-5xl text-green-400"></i>
+                                    <i class="ri-tailwind-css-fill text-5xl text-teal-400"></i>
+                                    <i class="ri-bootstrap-fill text-5xl text-purple-600"></i>
+
+                                    <!-- Backend -->
+                                    <i class="ri-nodejs-fill text-5xl text-green-500"></i>
+                                    <i class="ri-php-fill text-5xl text-indigo-600"></i>
+                                    <i class="ri-database-2-fill text-5xl text-indigo-500"></i>
+                                    <i class="ri-firebase-fill text-5xl text-yellow-500"></i>
+                                    <i class="ri-server-fill text-5xl text-gray-600"></i>
+
+                                    <!-- Langages -->
+                                    <i class="ri-python-fill text-5xl text-blue-400"></i>
+                                    <i class="ri-java-fill text-5xl text-red-600"></i>
+                                    <i class="ri-code-s-slash-fill text-5xl text-sky-600"></i> <!-- TypeScript placeholder -->
+                                    <i class="ri-braces-fill text-5xl text-green-700"></i> <!-- Django -->
+
+                                    <!-- Design / Création -->
+                                    <i class="ri-blender-fill text-5xl text-orange-600"></i>
+                                    <i class="ri-figma-fill text-5xl text-pink-500"></i>
+
+                                    <!-- Blogging / CMS -->
+                                    <i class="ri-blogger-fill text-5xl text-orange-500"></i>
+                                    <i class="ri-wordpress-fill text-5xl text-blue-700"></i>
+
+                                    <!-- DevOps / Tools -->
+                                    <i class="ri-git-branch-fill text-5xl text-orange-600"></i>
+                                    <i class="ri-github-fill text-5xl text-gray-800"></i>
+                                    <i class="ri-docker-fill text-5xl text-blue-500"></i>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="mt-8 mb-6 h-px w-20 bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent mx-auto"></div>
+
+        <!-- ======================================================================================= -->
+        <!-- =================================  SECTION SERVICES  ================================== -->
+        <!-- ======================================================================================= -->
+        <section id="services" class="py-10 lg:py-16 relative overflow-hidden section-reveal">
+
+
+            <div class="container mx-auto px-4 relative z-10">
+                <!-- Mobile Title (visible on mobile, hidden on md and up) -->
+                <h2 class="gradient-text text-4xl font-bold mb-8 text-center md:hidden" style="font-family: 'Chakra Petch', sans-serif;">
+                    Mes Services
+                </h2>
+
+                <!-- Titre de la section -->
+                <div class="absolute top-32 right-8 hidden md:flex items-center pointer-events-none z-20">
+                    <div class="relative h-px w-24 transform rotate-90 origin-top-right">
+                        <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black px-2 text-gray-400 text-2xl lg:text-3xl uppercase tracking-widest font-bold gradient-text" style="font-family: 'Chakra Petch', sans-serif; white-space: nowrap;">
+                            Mes Services
+                        </span>
+                    </div>
+                </div>
+
+
+                <!-- Grille Bento -->
+                <div id="bento-grid-container" class="relative w-full max-w-4xl mx-auto">
+                    <!-- Lignes SVG pour l'effet roadmap -->
+                    <svg id="services-roadmap" class="absolute top-0 left-0 w-full h-full overflow-visible z-0" preserveAspectRatio="none">
+                        <path id="dynamic-roadmap-path" fill="none" stroke="url(#roadmap-gradient)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0" stroke-dashoffset="0"></path>
+                        <defs>
+                            <linearGradient id="roadmap-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="800">
+                                <stop offset="0" stop-color="var(--color-glow-deep)" />
+                                <stop offset="1" stop-color="var(--color-glow-bright)" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Cartes de service -->
+                    <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-6 gap-6 relative z-10 items-start">
+
+                        <!-- Carte 1: Développement Web -->
+                        <div id="service-card-1" class="service-card col-span-full md:col-span-3 p-6">
+                            <div class="service-card-content-wrapper relative z-10">
+                                <h3 class="text-xl font-bold mb-2 service-card-title-gradient">Développement Web</h3>
+                                <p class="text-gray-400 text-sm h-24">Envie d'un site web qui déchire ? Que ce soit une page d'atterrissage stylée ou une application web super complexe, je suis là pour créer votre espace digital sur mesure.</p>
+                            </div>
+                            <div class="service-card-bg-icon"><i class="ri-window-fill"></i></div>
+                        </div>
+
+                        <!-- Carte 2: Design -->
+                        <div id="service-card-2" class="service-card col-span-full md:col-span-3 p-6">
+                            <div class="service-card-content-wrapper relative z-10">
+                                <h3 class="text-xl font-bold mb-2 service-card-title-gradient">UI/UX Design</h3>
+                                <p class="text-gray-400 text-sm h-24">Je conçois des interfaces tellement intuitives que vos utilisateurs se sentiront comme à la maison, avec une touche de magie pour des expériences inoubliables.</p>
+                            </div>
+                            <div class="service-card-bg-icon"><i class="ri-pencil-ruler-2-fill"></i></div>
+                        </div>
+
+                        <!-- Carte 3: Lumo -->
+                        <div id="service-card-lumo" class="hidden md:flex col-span-full md:col-span-2 p-6 flex-col justify-center items-center text-center bg-black/30 backdrop-blur-md rounded-2xl">
+                            <div id="lumo-services-char" class="relative w-24 h-24">
+                                <div class="service-lumo-halo"></div>
+                                <div class="lumo-eyes-services">
+                                    <div class="lumo-eye-services">
+                                        <div class="lumo-pupil-services"></div>
+                                    </div>
+                                    <div class="lumo-eye-services">
+                                        <div class="lumo-pupil-services"></div>
+                                    </div>
+                                </div>
+                                <!-- Speech Bubble -->
+                                <div id="lumo-speech-bubble">
+                                    <span id="lumo-speech-text"></span>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mt-4 text-sm">Lumo, votre guide, s'assure que chaque détail est parfait.</p>
+                        </div>
+
+                        <!-- Carte 4: Bots -->
+                        <div id="service-card-3" class="service-card col-span-full md:col-span-4 p-6">
+                            <div class="service-card-content-wrapper relative z-10">
+                                <h3 class="text-xl font-bold mb-2 service-card-title-gradient">Bots & Automatisations</h3>
+                                <p class="text-gray-400 text-sm">Marre des tâches répétitives ? Je peux créer des bots WhatsApp ou Telegram super intelligents pour automatiser tout ça et rendre vos clients encore plus heureux.</p>
+                            </div>
+                            <div class="service-card-bg-icon"><i class="ri-robot-2-fill"></i></div>
+                        </div>
+
+                        <!-- Carte 6: Rédaction -->
+                        <div id="service-card-5" class="service-card col-span-full md:col-span-3 p-6">
+                            <div class="service-card-content-wrapper relative z-10">
+                                <h3 class="text-xl font-bold mb-2 service-card-title-gradient">Rédaction Technique</h3>
+                                <p class="text-gray-400 text-sm">Besoin de transformer des concepts techniques compliqués en textes clairs et accrocheurs ? Je rédige pour vous docs, articles de blog ou supports marketing qui parlent à tout le monde.</p>
+                            </div>
+                            <div class="service-card-bg-icon"><i class="ri-quill-pen-fill"></i></div>
+                        </div>
+
+                        <!-- Carte 5: Sécurité -->
+                        <div id="service-card-4" class="service-card col-span-full md:col-span-3 p-6">
+                            <div class="service-card-content-wrapper relative z-10">
+                                <h3 class="text-xl font-bold mb-2 service-card-title-gradient">Sécurité & Optimisation</h3>
+                                <p class="text-gray-400 text-sm">Je veille à ce que vos plateformes soient aussi solides qu'un coffre-fort et aussi rapides qu'une fusée. Sécurité et performance au top, c'est ma promesse !</p>
+                            </div>
+                            <div class="service-card-bg-icon"><i class="ri-shield-check-fill"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="mt-8 mb-6 h-px w-20 bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent mx-auto"></div>
+
+        <section id="projects" class="py-10 lg:py-16 relative overflow-hidden section-reveal">
+            <div class="container mx-auto px-4 relative z-10">
+                <!-- Titre de la section -->
+                <h2 class="gradient-text text-4xl font-bold mb-12 text-center md:hidden" style="font-family: 'Chakra Petch', sans-serif;">
+                    Mes Projets
+                </h2>
+                <div class="absolute top-32 -left-4 hidden md:flex items-center pointer-events-none z-20">
+                    <div class="relative h-px w-24 transform -rotate-90 origin-top-left">
+                        <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black px-2 text-gray-400 text-2xl lg:text-3xl uppercase tracking-widest font-bold gradient-text" style="font-family: 'Chakra Petch', sans-serif; white-space: nowrap;">
+                            Mes Projets
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Conteneur pour la grille de projets -->
+                <div id="projects-grid-content" class="grid grid-cols-1 md:grid-cols-6 gap-6 items-start">
+                    <!-- Les cartes de projet seront injectées ici par JS -->
+                </div>
+            </div>
+        </section>
+
+        <div class="mt-8 mb-6 h-px w-20 bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent mx-auto"></div>
+
+        <section id="testimonials" class="py-10 lg:py-16 relative overflow-hidden section-reveal">
+            <div class="container mx-auto px-4 relative z-10">
+                <!-- Mobile Title (visible on mobile, hidden on md and up) -->
+                <h2 class="gradient-text text-4xl font-bold mb-8 text-center md:hidden" style="font-family: 'Chakra Petch', sans-serif;">
+                    Ils parlent de moi
+                </h2>
+
+                <!-- Titre de la section -->
+                <div class="absolute top-40 right-8 hidden md:flex items-center pointer-events-none z-20">
+                    <div class="relative h-px w-24 transform rotate-90 origin-top-right">
+                        <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black px-2 text-gray-400 text-2xl lg:text-3xl uppercase tracking-widest font-bold gradient-text" style="font-family: 'Chakra Petch', sans-serif; white-space: nowrap;">
+                            Ils parlent de moi
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-8">
+                    <!-- Testimonial Row 1 (Scroll Left) -->
+                    <div class="testimonial-row-container overflow-hidden relative">
+                        <div class="testimonial-row flex flex-nowrap gap-6 py-4" id="testimonial-row-1">
+                            <!-- Testimonial cards will be injected here by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Row 2 (Scroll Right) -->
+                    <div class="testimonial-row-container overflow-hidden relative">
+                        <div class="testimonial-row flex flex-nowrap gap-6 py-4" id="testimonial-row-2">
+                            <!-- Testimonial cards will be injected here by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="mt-8 mb-6 h-px w-20 bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent mx-auto"></div>
+
+        <!-- ======================================================================================= -->
+        <!-- =================================  SECTION CONTACT  =================================== -->
+        <!-- ======================================================================================= -->
+        <section id="contact" class="py-10 lg:py-16 relative overflow-hidden section-reveal">
+            <div class="container mx-auto px-4 relative z-10">
+                <!-- Mobile Title -->
+                <h2 class="gradient-text text-4xl font-bold mb-8 text-center md:hidden" style="font-family: 'Chakra Petch', sans-serif;">
+                    Contactez-moi
+                </h2>
+
+                <!-- Desktop Title -->
+                <div class="absolute top-32 -left-4 hidden md:flex items-center pointer-events-none z-20">
+                    <div class="relative h-px w-24 transform -rotate-90 origin-top-left">
+                        <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black px-2 text-gray-400 text-2xl lg:text-3xl uppercase tracking-widest font-bold gradient-text" style="font-family: 'Chakra Petch', sans-serif; white-space: nowrap;">
+                            Contactez-moi
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- Left Column: Lumo Interactive + Contact Info -->
+                    <div class="lg:col-span-1 relative flex flex-col items-center justify-center p-8 bg-black/20 backdrop-blur-md rounded-2xl border border-blue-900/50 shadow-2xl shadow-black/40 min-h-[500px] mt-8">
+                        <div id="lumo-contact-interactive-area" class="relative w-full h-full flex items-center justify-center">
+                            <div id="lumo-contact-char" class="relative w-40 h-40 cursor-pointer">
+                                <div class="lumo-contact-halo"></div>
+                                <div class="lumo-eyes-contact">
+                                    <div class="lumo-eye-contact">
+                                        <div class="lumo-pupil-contact"></div>
+                                    </div>
+                                    <div class="lumo-eye-contact">
+                                        <div class="lumo-pupil-contact"></div>
+                                    </div>
+                                </div>
+                                <div id="lumo-contact-speech-bubble" class="lumo-contact-speech-bubble">
+                                    <span id="lumo-contact-speech-text"></span>
+                                </div>
+                            </div>
+                            <i id="gravitating-email-icon" class="gravitating-icon ri-mail-fill absolute text-blue-400 text-4xl"></i>
+                            <i id="gravitating-message-icon" class="gravitating-icon ri-message-3-fill absolute text-green-400 text-4xl"></i>
+                            <i id="gravitating-phone-icon" class="gravitating-icon ri-phone-fill absolute text-purple-400 text-4xl"></i>
+                            <i id="gravitating-location-icon" class="gravitating-icon ri-map-pin-fill absolute text-red-400 text-4xl"></i>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full mt-8">
+                            <!-- Contact Card: Email (col-span-2 on mobile, normal on md) -->
+                            <div id="contact-card-email" class="contact-info-card p-4 flex flex-col items-center text-center md:col-span-1">
+                                <i class="ri-mail-fill text-3xl text-blue-400 mb-2"></i>
+                                <h4 class="text-md font-semibold text-white">Email</h4>
+                                <p class="text-gray-300 text-sm">abdoukarimdiagne95@gmail.com</p>
+                            </div>
+
+                            <!-- Contact Card: Phone (col-span-2 on mobile, normal on md) -->
+                            <div id="contact-card-phone" class="contact-info-card p-4 flex flex-col items-center text-center md:col-span-1">
+                                <i class="ri-phone-fill text-3xl text-green-400 mb-2"></i>
+                                <h4 class="text-md font-semibold text-white">Téléphone</h4>
+                                <p class="text-gray-300 text-sm">+221 77 308 61 29</p>
+                            </div>
+
+                            <!-- Contact Card: Location (full width on mobile, col-span-2 on md) -->
+                            <div id="contact-card-location" class="contact-info-card p-4 flex flex-col items-center text-center md:col-span-2">
+                                <i class="ri-map-pin-fill text-3xl text-red-400 mb-2"></i>
+                                <h4 class="text-md font-semibold text-white">Localisation</h4>
+                                <p class="text-gray-300 text-sm">Dakar, Sénégal</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Contact Form -->
+                    <div class="lg:col-span-1 p-8 bg-black/20 backdrop-blur-md rounded-2xl border border-blue-900/50 shadow-2xl shadow-black/40">
+                        <h3 class="text-2xl font-bold text-white mb-6">Envoyez-moi un message</h3>
+                        <form id="contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-300 text-sm font-bold mb-2">Nom</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg bg-gray-800/50 border border-blue-900/50 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300" placeholder="Votre nom" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-300 text-sm font-bold mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg bg-gray-800/50 border border-blue-900/50 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300" placeholder="Votre email" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="subject" class="block text-gray-300 text-sm font-bold mb-2">Sujet</label>
+                                <input type="text" id="subject" name="subject" class="w-full px-4 py-3 rounded-lg bg-gray-800/50 border border-blue-900/50 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300" placeholder="Le sujet de votre message" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="message" class="block text-gray-300 text-sm font-bold mb-2">Message</label>
+                                <textarea id="message" name="message" rows="6" class="w-full px-4 py-3 rounded-lg bg-gray-800/50 border border-blue-900/50 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300" placeholder="Votre message" required></textarea>
+                            </div>
+                            <div class="md:col-span-2 flex justify-center">
+                                <button type="submit" class="cool-button group w-full">
+                                    Envoyer le message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <footer class="relative w-full max-w-5xl mx-auto mt-32 mb-12 px-4">
+            <div class="relative p-8 lg:p-12 bg-black/20 backdrop-blur-md rounded-2xl border border-blue-900/50 shadow-2xl shadow-black/40">
+                <!-- Corner Decorations -->
+                <div class="absolute -top-2 -left-2 w-16 h-16 border-l-2 border-t-2 border-blue-700"></div>
+                <div class="absolute -bottom-2 -right-2 w-16 h-16 border-r-2 border-b-2 border-blue-700"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+                    <!-- Left: Crafted by -->
+                    <div class="md:col-span-1">
+                        <p class="text-sm font-semibold text-gray-400">
+                            Crafted in the heart of Dakar 🇸🇳
+                        </p>
+                        <p class="text-lg font-bold text-gray-200">Karim</p>
+                    </div>
+
+                    <!-- Middle: Quote -->
+                    <div class="md:col-span-1 text-center">
+                         <p id="quote-display" class="text-base text-gray-300 italic min-h-[56px] flex items-center justify-center transition-opacity duration-300"></p>
+                    </div>
+
+                    <!-- Right: Email -->
+                    <div class="md:col-span-1 text-center md:text-right">
+                         <a href="mailto:abdoukarimdiagne95@gmail.com" class="text-base text-blue-400 hover:text-blue-300 transition-colors group">
+                            <span>abdoukarimdiagne95@gmail.com</span>
+                            <span class="block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-blue-400"></span>
+                         </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+</main>
+
+        <style>
+            /* Effet de storytelling v2: plus rapide, plus fluide, avec effet 3D */
+            #about-photo-container {
+                transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .about-line span {
+                display: inline-block;
+                opacity: 0.1;
+                transform: translateY(25px) rotateX(-30deg) scale(0.95);
+                transform-origin: bottom center;
+                transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .about-line span.visible {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg) scale(1);
+            }
+
+            /* --- STYLES PROJETS : voir src/style.css (.project-card premium) --- */
+
+            .cool-button {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.6rem 1.5rem;
+                background-color: #2563eb;
+                /* blue-600 */
+                color: white;
+                font-weight: bold;
+                border-radius: 9999px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                border: 2px solid #2563eb;
+                transition: all 0.3s ease 0.1s;
+                /* Added delay */
+                transform: translateY(10px);
+            }
+
+            .project-card:hover .cool-button {
+                transform: translateY(0);
+            }
+
+            .cool-button:hover {
+                background-color: transparent;
+                color: #3b82f6;
+                /* blue-500 */
+                border-color: #3b82f6;
+            }
+
+            /* Testimonials Section */
+            .testimonial-row-container {
+                mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+            }
+
+            .testimonial-row {
+                animation: scroll-left 30s linear infinite; /* Default for row 1 */
+            }
+
+            .testimonial-row.scroll-right {
+                animation: scroll-right 30s linear infinite; /* For row 2 */
+            }
+
+            .testimonial-row-container:hover .testimonial-row {
+                animation-play-state: paused;
+            }
+
+            @keyframes scroll-left {
+                from { transform: translateX(0); }
+                to { transform: translateX(-100%); }
+            }
+
+            @keyframes scroll-right {
+                from { transform: translateX(-100%); } /* Start from -100% to make it appear from right */
+                to { transform: translateX(0); }
+            }
+
+            .testimonial-card {
+                flex: 0 0 auto; /* Prevent cards from shrinking */
+                width: 280px; /* Fixed width */
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); /* Subtle gradient */
+                border: 1px solid rgba(255, 255, 255, 0.15); /* Slightly more visible border */
+                border-radius: 1.25rem; /* More rounded corners */
+                padding: 1.5rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05) inset; /* Stronger shadow, inner border */
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+                color: #e2e8f0; /* text-gray-200 */
+                backdrop-filter: blur(8px); /* Stronger blur */
+                transition: all 0.3s ease; /* Smooth transitions for hover effects */
+            }
+
+            .testimonial-card:hover {
+                transform: translateY(-5px) scale(1.02); /* Lift and slightly enlarge on hover */
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1) inset; /* More intense shadow on hover */
+            }
+
+            .testimonial-card-header {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                margin: 0;
+            }
+
+            .testimonial-avatar {
+                width: 48px; /* Circular avatar size */
+                height: 48px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .testimonial-name {
+                font-weight: 700; /* Bold name */
+                color: #f8fafc; /* text-gray-50 */
+            }
+
+            .testimonial-text {
+                font-size: 0.95rem;
+                line-height: 1.5;
+                color: #cbd5e1; /* text-gray-300 */
+                margin: 0;
+            }
+        </style>
+        <script>
+// This script is a consolidation of all inline scripts from the original HTML file.
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Global Element Selectors ---
+    const body = document.body;
+    const introOverlay = document.getElementById('intro-overlay');
+    const wakeupContainer = document.getElementById('wakeup-container');
+    const chatContent = document.getElementById('chat-content');
+    const enterButton = document.getElementById('enter-button');
+    const lumoCharacter = document.getElementById('lumo-character');
+    const cornerLumo = document.getElementById('corner-lumo');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mainContent = document.querySelector('main');
+    const desktopNav = document.getElementById('desktop-nav');
+    const cursorGlow = document.querySelector('.cursor-glow');
+
+    // =======================================================================================
+    // SCRIPT 1: Macbook screen animations
+    // =======================================================================================
+    function updateClock() {
+        const now = new Date();
+        const hours = now.getHours().toString().padStart(2, '0');
+        const minutes = now.getMinutes().toString().padStart(2, '0');
+        const clockElement = document.getElementById('mac-clock');
+        if (clockElement) {
+            clockElement.textContent = `${hours}:${minutes}`;
+        }
+    }
+
+    function typewriterEffect() {
+        const codeLines = [
+            '<!DOCTYPE html>', '<html>', '<head>', '  <title>Mon Portfolio</title>', '</head>', '<body>', '  <h1>Bienvenue!</h1>', '  <p>Découvrez mes projets.</p>', '</body>', '</html>',
+        ];
+        const typewriterElement = document.getElementById('typewriter-code');
+        if (!typewriterElement) return;
+        let lineIndex = 0;
+        let charIndex = 0;
+        let currentLine = '';
+        function type() {
+            if (lineIndex < codeLines.length) {
+                if (charIndex < codeLines[lineIndex].length) {
+                    currentLine += codeLines[lineIndex][charIndex];
+                    const lines = typewriterElement.innerHTML.split('<br>');
+                    lines[lines.length - 1] = currentLine.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    typewriterElement.innerHTML = lines.join('<br>');
+                    charIndex++;
+                    setTimeout(type, 50 + Math.random() * 50);
+                } else {
+                    typewriterElement.innerHTML += '<br>';
+                    lineIndex++;
+                    charIndex = 0;
+                    currentLine = '';
+                    setTimeout(type, 200);
+                }
+            } else {
+                setTimeout(() => {
+                    typewriterElement.innerHTML = '';
+                    lineIndex = 0;
+                    charIndex = 0;
+                    currentLine = '';
+                    type();
+                }, 3000);
+            }
+        }
+        type();
+    }
+
+    function changeWelcomeText() {
+        const welcomeElement = document.getElementById('welcome-text-preview');
+        if (!welcomeElement) return;
+        const welcomeMessages = [
+            "Bienvenue!", "Welcome!", "¡Bienvenido!", "مرحبا!", "नमस्ते!", "欢迎!", "On njaaraama!"
+        ];
+        let messageIndex = 0;
+        setInterval(() => {
+            messageIndex = (messageIndex + 1) % welcomeMessages.length;
+            welcomeElement.textContent = welcomeMessages[messageIndex];
+        }, 2500);
+    }
+
+    // =======================================================================================
+    // SCRIPT 2 & 3: Main page logic, intro, scrollytelling, etc.
+    // Using the latest versions of all functions from the original file.
+    // =======================================================================================
+
+    function setupAboutScrollytelling() {
+        const aboutSection = document.getElementById('about');
+        if (!aboutSection) return;
+        const photoContainer = document.getElementById('about-photo-container');
+        const contactBtn = document.getElementById('about-contact-btn');
+        const allWords = Array.from(document.querySelectorAll('.about-line span'));
+        const totalWords = allWords.length;
+        allWords.forEach((word, index) => {
+            const delay = index * 0.02;
+            word.style.transitionDelay = `${delay}s`;
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    window.addEventListener('scroll', handleAboutScroll, { passive: true });
+                } else {
+                    window.removeEventListener('scroll', handleAboutScroll);
+                    if (entry.boundingClientRect.top > 0) {
+                        resetAboutAnimations();
+                    }
+                }
+            });
+        }, { threshold: 0.01 });
+        observer.observe(aboutSection);
+        function handleAboutScroll() {
+            const rect = aboutSection.getBoundingClientRect();
+            const progress = (window.innerHeight - rect.top) / window.innerHeight;
+            const clampedProgress = Math.max(0, Math.min(1, progress));
+            const easedProgress = Math.pow(clampedProgress, 1.2);
+            if (photoContainer) {
+                const parallaxOffset = easedProgress * -80;
+                const scale = 1 - easedProgress * 0.05;
+                photoContainer.style.transform = `translateY(${parallaxOffset}px) scale(${scale})`;
+                photoContainer.style.opacity = '1';
+            }
+            const wordsToShow = Math.floor(easedProgress * (totalWords + 1));
+            allWords.forEach((word, index) => {
+                word.classList.toggle('visible', index < wordsToShow);
+            });
+            if (contactBtn) {
+                const shouldShowBtn = easedProgress > 0.9;
+                contactBtn.style.opacity = shouldShowBtn ? '1' : '0';
+                contactBtn.style.transform = shouldShowBtn ? 'translateY(0)' : 'translateY(20px)';
+            }
+        }
+        function resetAboutAnimations() {
+            if (photoContainer) {
+                photoContainer.style.transform = 'translateY(0px) scale(1)';
+                photoContainer.style.opacity = '1';
+            }
+            allWords.forEach(word => word.classList.remove('visible'));
+            if (contactBtn) {
+                contactBtn.style.opacity = '0';
+                contactBtn.style.transform = 'translateY(20px)';
+            }
+        }
+        resetAboutAnimations();
+    }
+
+    function typewriter(text, onComplete) {
+        let i = 0;
+        const speed = 45;
+        const p = document.createElement('p');
+        p.className = 'chat-text';
+        if (chatContent) {
+            chatContent.innerHTML = '';
+            chatContent.appendChild(p);
+        }
+        function type() {
+            if (i < text.length) {
+                p.innerHTML += text.charAt(i++);
+                setTimeout(type, speed);
+            } else if (onComplete) onComplete();
+        }
+        type();
+    }
+
+    async function fetchVisitorInfo() {
+        const getBrowser = () => {
+            const ua = navigator.userAgent;
+            if (ua.includes("Firefox")) return "Firefox";
+            if (ua.includes("Edg")) return "Edge";
+            if (ua.includes("Chrome")) return "Chrome";
+            if (ua.includes("Safari")) return "Safari";
+            return "un super navigateur";
+        };
+        try {
+            const response = await fetch('https://ipapi.co/json/');
+            if (!response.ok) throw new Error('Location fetch failed');
+            const data = await response.json();
+            return { city: data.city || 'votre coin du monde', browser: getBrowser() };
+        } catch (error) {
+            return { city: "d'Internet", browser: getBrowser() };
+        }
+    }
+
+    async function runIntroSequence() {
+        const dreamBubble = document.getElementById('dream-bubble');
+        if (!lumoCharacter || !dreamBubble || !wakeupContainer || !introOverlay || !chatContent || !enterButton) return;
+
+        // Simplified wake-up sequence
+        lumoCharacter.classList.add('sleeping');
+        await new Promise(r => setTimeout(r, 1000));
+        dreamBubble.classList.add('visible');
+        await new Promise(r => setTimeout(r, 2500));
+        lumoCharacter.classList.add('touched');
+        wakeupContainer.classList.add('shaken');
+        dreamBubble.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+        dreamBubble.classList.remove('visible');
+        await new Promise(r => setTimeout(r, 400));
+        lumoCharacter.classList.remove('touched');
+        lumoCharacter.classList.add('frowning');
+        await new Promise(r => setTimeout(r, 300));
+        lumoCharacter.classList.remove('sleeping', 'frowning');
+        lumoCharacter.classList.add('waking-up-jolt');
+        await new Promise(r => setTimeout(r, 500));
+        lumoCharacter.classList.remove('waking-up-jolt');
+        
+        // Transition to chat mode
+        lumoCharacter.classList.add('awake');
+        wakeupContainer.classList.add('chat-mode');
+        introOverlay.classList.add('chat-visible');
+        await new Promise(r => setTimeout(r, 800));
+
+        // --- NEW DYNAMIC CONVERSATION ---
+        const visitorInfo = await fetchVisitorInfo();
+        
+        const conversations = [
+  // Set 1 : Ville
+  [
+    { text: (info) => `Quel accueil chaleureux : une visite qui arrive depuis ${info.city}, comme une petite lumière sur la carte.`, reaction: 'observing' },
+    { text: () => `Je suis Lumo — votre compagnon pour ce tour dans les coulisses du site.`, reaction: 'awake' },
+    { text: () => `Ici s’ouvre l’univers que Karim façonne : un lieu où le design et le code se répondent, sans bruit superflu.`, reaction: 'smiling' }
+  ],
+
+  // Set 2 : Navigateur
+  [
+    { text: (info) => `Vous naviguez avec ${info.browser} — un choix idéal pour savourer chaque détail, chaque transition.`, reaction: 'observing' },
+    { text: () => `Je veille à ce que tout s’aligne, quelle que soit la fenêtre par laquelle vous regardez.`, reaction: 'awake' },
+    { text: () => `Karim peaufine ses créations jusqu’à ce qu’elles vous enveloppent — pas seulement à l’écran, dans l’expérience entière.`, reaction: 'smiling' }
+  ],
+
+  // Set 3 : Présentation du site
+  [
+    { text: () => `Ce portfolio n’est pas une vitrine figée : c’est une traversée.`, reaction: 'waking-up-jolt' },
+    { text: () => `Chaque section est un chapitre ; chaque projet, une intention devenue réalité.`, reaction: 'smiling' },
+    { text: () => `Laissez la curiosité prendre le volant — ici, elle trouve toujours matière à s’épanouir.`, reaction: 'awake' }
+  ],
+
+  // Set 4 : Rôle de Lumo
+  [
+    { text: () => `Mon rôle ? Être votre fil conducteur dans ce petit monde interactif.`, reaction: 'observing' },
+    { text: () => `Je veille à un parcours fluide, lisible, presque silencieux — comme les meilleures interfaces.`, reaction: 'smiling' },
+    { text: () => `Quand vous serez prêt, l’exploration n’aura plus qu’à commencer.`, reaction: 'awake' }
+  ]
+];
+
+
+        const finalMessages = [
+            `La porte est ouverte : un clic, et vous entrez dans l’expérience.`,
+            `Je vous souhaite une belle découverte — le bouton « Commencez » vous attend.`,
+            `À vous de jouer : appuyez, respirez, et laissez-vous porter par la visite.`
+        ];
+
+        const chosenConversation = conversations[Math.floor(Math.random() * conversations.length)];
+
+        for (const message of chosenConversation) {
+            // Set reaction, ensuring 'awake' is always present for the base style
+            lumoCharacter.className = 'lumo-character awake ' + message.reaction;
+            
+            // Wait a bit for the expression to be visible
+            await new Promise(r => setTimeout(r, 400));
+
+            await new Promise(resolve => {
+                wakeupContainer.classList.add('typing');
+                chatContent.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+                setTimeout(() => {
+                    wakeupContainer.classList.remove('typing');
+                    typewriter(message.text(visitorInfo), resolve);
+                }, 1800);
+            });
+            await new Promise(r => setTimeout(r, 2000));
+        }
+
+        // Add the final message
+        lumoCharacter.className = 'lumo-character awake';
+        await new Promise(resolve => {
+            wakeupContainer.classList.add('typing');
+            chatContent.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+            setTimeout(() => {
+                wakeupContainer.classList.remove('typing');
+                typewriter(finalMessages[Math.floor(Math.random() * finalMessages.length)], resolve);
+            }, 1800);
+        });
+        await new Promise(r => setTimeout(r, 1500));
+
+        lumoCharacter.className = 'lumo-character awake smiling';
+        enterButton.classList.add('visible');
+    }
+
+    async function transitionToSite() {
+        if (!enterButton || !lumoCharacter || !cornerLumo || !introOverlay || !mainContent) return;
+        const chatBubbleContainer = document.getElementById('chat-bubble-container');
+
+        enterButton.style.opacity = '0';
+        if(chatBubbleContainer) chatBubbleContainer.style.opacity = '0';
+        await new Promise(r => setTimeout(r, 200));
+        const lumoStartRect = lumoCharacter.getBoundingClientRect();
+        const lumoEndRect = cornerLumo.getBoundingClientRect();
+        const translateX = lumoEndRect.left - lumoStartRect.left + (lumoEndRect.width / 2) - (lumoStartRect.width / 2);
+        const translateY = lumoEndRect.top - lumoStartRect.top + (lumoEndRect.height / 2) - (lumoStartRect.height / 2);
+        const scale = lumoEndRect.width / lumoStartRect.width;
+        lumoCharacter.style.transition = 'transform 1.5s cubic-bezier(0.6, -0.28, 0.74, 1)';
+        lumoCharacter.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale}) rotate(360deg)`;
+        await new Promise(r => setTimeout(r, 1500));
+        lumoCharacter.style.display = 'none';
+        cornerLumo.classList.add('visible');
+        introOverlay.classList.add('tv-off');
+        await new Promise(r => setTimeout(r, 500));
+        introOverlay.classList.add('hidden');
+        mainContent.style.opacity = '1';
+        body.classList.remove('intro-active');
+        markSiteRevealed();
+        startHeroAnimations();
+    }
+
+    function markSiteRevealed() {
+        document.body.classList.add('site-revealed');
+    }
+
+    function setupSectionScrollReveal() {
+        const sections = document.querySelectorAll('.section-reveal');
+        if (!sections.length) return;
+        if (motionQuery.matches) {
+            sections.forEach((s) => s.classList.add('is-revealed'));
+            return;
+        }
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        io.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
+        );
+        sections.forEach((s) => io.observe(s));
+    }
+
+    function setupProjectsRevealAndSpotlight() {
+        const grid = document.getElementById('projects-grid-content');
+        if (!grid) return;
+        const cardList = grid.querySelectorAll('.project-card');
+        if (motionQuery.matches) {
+            cardList.forEach((c) => c.classList.add('project-in-view'));
+            return;
+        }
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('project-in-view');
+                        io.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+        );
+        cardList.forEach((c, i) => {
+            c.style.transitionDelay = `${Math.min(i * 70, 420)}ms`;
+            io.observe(c);
+        });
+        grid.addEventListener('mousemove', (e) => {
+            const card = e.target.closest('.project-card');
+            if (!card || !grid.contains(card)) return;
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - r.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - r.top}px`);
+        });
+        cardList.forEach((card) => {
+            card.addEventListener('mouseenter', () => {
+                grid.querySelectorAll('.project-card.is-active-focus').forEach((c) => c.classList.remove('is-active-focus'));
+                card.classList.add('is-active-focus');
+            });
+            card.addEventListener('mouseleave', () => card.classList.remove('is-active-focus'));
+            card.setAttribute('tabindex', '0');
+            card.addEventListener('focus', () => {
+                grid.querySelectorAll('.project-card.is-active-focus').forEach((c) => c.classList.remove('is-active-focus'));
+                card.classList.add('is-active-focus');
+            });
+            card.addEventListener('blur', () => card.classList.remove('is-active-focus'));
+        });
+    }
+
+    function setupMagneticCTA() {
+        if (motionQuery.matches) return;
+        const el = document.getElementById('hero-magnetic-cta');
+        const inner = el && el.querySelector('.magnetic-inner');
+        if (!el || !inner) return;
+        const strength = 0.4;
+        el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            inner.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * strength}px, ${(e.clientY - r.top - r.height / 2) * strength}px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+            inner.style.transform = '';
+        });
+    }
+
+    function setupHeroScrollCue() {
+        const btn = document.getElementById('hero-scroll-cue');
+        const about = document.getElementById('about');
+        if (!btn || !about) return;
+        btn.addEventListener('click', () => {
+            about.scrollIntoView({ behavior: motionQuery.matches ? 'auto' : 'smooth' });
+        });
+    }
+
+    function showHeroToast(message) {
+        let t = document.querySelector('.hero-toast');
+        if (!t) {
+            t = document.createElement('div');
+            t.className = 'hero-toast';
+            t.setAttribute('role', 'status');
+            document.body.appendChild(t);
+        }
+        t.textContent = message;
+        t.classList.add('is-visible');
+        setTimeout(() => t.classList.remove('is-visible'), 2400);
+    }
+
+    function setupHeroCursorEasterEgg() {
+        const c = document.getElementById('hero-cursor');
+        if (!c) return;
+        let clicks = 0;
+        let resetTimer;
+        c.addEventListener('click', () => {
+            clicks += 1;
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+                clicks = 0;
+            }, 650);
+            if (clicks < 3) return;
+            clicks = 0;
+            const url = window.location.href.split('#')[0];
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => showHeroToast('Lien du portfolio copié')).catch(() => {});
+            }
+        });
+    }
+
+        function setupServicesSection() {
+        const section = document.getElementById('services');
+        if (!section) return;
+        const cards = document.querySelectorAll('.service-card');
+        const lumoContainer = document.getElementById('service-card-lumo');
+        const roadmapPath = document.getElementById('dynamic-roadmap-path');
+        const pupils = document.querySelectorAll('.lumo-pupil-services');
+        const speechBubble = document.getElementById('lumo-speech-bubble');
+        const speechText = document.getElementById('lumo-speech-text');
+        
+        const lumoDialogues = {
+            'service-card-1': "Le web est une toile. J'aime y peindre.",
+            'service-card-2': "Le design, c'est l'intelligence visible.",
+            'service-card-3': "Laissez-moi discuter avec vos utilisateurs.",
+            'service-card-4': "Une forteresse numérique impénétrable.",
+            'service-card-5': "Transformer le complexe en simple."
+        };
+
+        function drawRoadmap() {
+            const card1 = document.getElementById('service-card-1');
+            const card2 = document.getElementById('service-card-2');
+            const card3 = document.getElementById('service-card-3');
+            const card4 = document.getElementById('service-card-4');
+            const card5 = document.getElementById('service-card-5');
+            const svgElement = document.getElementById('services-roadmap');
+            if (!card1 || !card2 || !card3 || !card4 || !card5 || !roadmapPath || !svgElement) return;
+            const getCenter = (element) => {
+                const rect = element.getBoundingClientRect();
+                const svgRect = svgElement.getBoundingClientRect();
+                return { x: rect.left + rect.width / 2 - svgRect.left, y: rect.top + rect.height / 2 - svgRect.top };
+            };
+            const center1 = getCenter(card1);
+            const center2 = getCenter(card2);
+            const center3 = getCenter(card3);
+            const center4 = getCenter(card4);
+            const center5 = getCenter(card5);
+            const isMobile = window.innerWidth < 768;
+            let pathData = isMobile ?
+                `M ${center1.x},${center1.y} L ${center1.x},${center2.y} L ${center2.x},${center2.y} M ${center1.x},${center2.y} L ${center1.x},${center3.y} L ${center3.x},${center3.y} M ${center1.x},${center3.y} L ${center1.x},${center5.y} L ${center5.x},${center5.y} M ${center1.x},${center5.y} L ${center1.x},${center4.y} L ${center4.x},${center4.y}`:
+                `M ${center1.x},${center1.y} L ${center2.x},${center2.y} L ${center2.x},${center4.y} L ${center4.x},${center4.y} L ${center5.x},${center5.y}`;
+            roadmapPath.setAttribute('d', pathData);
+            const pathLength = roadmapPath.getTotalLength();
+            roadmapPath.style.strokeDasharray = pathLength;
+            roadmapPath.style.strokeDashoffset = pathLength;
+            setTimeout(() => { roadmapPath.style.strokeDashoffset = '0'; }, 100);
+        }
+        drawRoadmap();
+        window.addEventListener('resize', drawRoadmap);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    window.addEventListener('scroll', handleServicesScroll, { passive: true });
+                } else {
+                    window.removeEventListener('scroll', handleServicesScroll);
+                }
+            });
+        }, { threshold: 0.2 });
+        if(section) observer.observe(section);
+
+        function handleServicesScroll() {
+            const rect = section.getBoundingClientRect();
+            const progress = Math.max(0, Math.min(1, -rect.top / (rect.height - window.innerHeight)));
+            cards.forEach((card, index) => {
+                const speed = (index % 3 + 1) * 20;
+                card.style.transform = `translateY(${(progress - 0.5) * -speed}px)`;
+            });
+            if(lumoContainer) lumoContainer.style.transform = `translateY(${(progress - 0.5) * -60}px)`;
+        }
+
+        const gridContainer = document.getElementById('bento-grid-container');
+        if(gridContainer) gridContainer.addEventListener('mousemove', (e) => {
+            pupils.forEach(pupil => {
+                const eye = pupil.parentElement;
+                const eyeRect = eye.getBoundingClientRect();
+                const angle = Math.atan2(e.clientY - (eyeRect.top + eyeRect.height / 2), e.clientX - (eyeRect.left + eyeRect.width / 2));
+                const distance = Math.min(eye.offsetWidth / 4, Math.hypot(e.clientX - (eyeRect.left + eyeRect.width / 2), e.clientY - (eyeRect.top + eyeRect.height / 2)) / 15);
+                pupil.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+            });
+        });
+
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const dialogue = lumoDialogues[card.id];
+                if (dialogue && speechBubble && speechText) {
+                    speechText.textContent = dialogue;
+                    speechBubble.classList.add('visible');
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                if (speechBubble) speechBubble.classList.remove('visible');
+            });
+        });
+    }
+
+    function setupCornerLumo() {
+        if (!cornerLumo || motionQuery.matches || !desktopNav) return;
+
+        const pupils = cornerLumo.querySelectorAll('.lumo-pupil');
+
+        // --- Eye Tracking ---
+        window.addEventListener('mousemove', (e) => {
+            pupils.forEach(pupil => {
+                const eye = pupil.parentElement;
+                const rect = eye.getBoundingClientRect();
+                const angle = Math.atan2(e.clientY - (rect.top + rect.height / 2), e.clientX - (rect.left + rect.width / 2));
+                // Move pupil towards the cursor, but limit its travel distance
+                const distance = Math.min(eye.offsetWidth / 3, Math.hypot(e.clientX - (rect.left + rect.width / 2), e.clientY - (rect.top + rect.height / 2)) / 20);
+                pupil.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(1)`;
+            });
+        }, { passive: true });
+
+        // --- Idle Animations ---
+        const idleAnimations = ['lumo-blinking', 'lumo-jump', 'lumo-shake'];
+        let idleTimeout;
+
+        function scheduleIdleAnimation() {
+            clearTimeout(idleTimeout);
+            idleTimeout = setTimeout(() => {
+                if (document.hasFocus() && !cornerLumo.classList.contains('lumo-gasping')) {
+                    const anim = idleAnimations[Math.floor(Math.random() * idleAnimations.length)];
+                    cornerLumo.classList.add(anim);
+                    setTimeout(() => cornerLumo.classList.remove(anim), 400);
+                }
+                scheduleIdleAnimation(); // Reschedule
+            }, 3000 + Math.random() * 4000); // Every 3-7 seconds
+        }
+        scheduleIdleAnimation();
+
+        // --- Hover Interaction: Launch Particle ---
+        function launchParticle(targetElement) {
+            const particle = document.createElement('div');
+            particle.classList.add('lumo-particle');
+            document.body.appendChild(particle);
+
+            const lumoRect = cornerLumo.getBoundingClientRect();
+            const targetRect = targetElement.getBoundingClientRect();
+
+            const startX = lumoRect.left + lumoRect.width / 2;
+            const startY = lumoRect.top + lumoRect.height / 2;
+            const targetX = targetRect.left + targetRect.width / 2;
+            const targetY = targetRect.top + targetRect.height / 2;
+
+            particle.style.left = `${startX}px`;
+            particle.style.top = `${startY}px`;
+            
+            // Set CSS variables for the animation
+            particle.style.setProperty('--target-x', `${targetX - startX}px`);
+            particle.style.setProperty('--target-y', `${targetY - startY}px`);
+
+            particle.addEventListener('animationend', () => {
+                particle.remove();
+            });
+        }
+
+        // --- Speech Bubble for Services ---
+        const bubble = document.getElementById('corner-lumo-bubble');
+        const bubbleText = document.getElementById('corner-lumo-bubble-text');
+        const serviceDialogues = {
+            'service-card-1': "Créons un site web incroyable.",
+            'service-card-2': "Le design, c'est ma passion.",
+            'service-card-3': "Automatiser, c'est la vie !",
+            'service-card-4': "La sécurité avant tout.",
+            'service-card-5': "Des mots clairs pour des idées complexes."
+        };
+
+        // --- Hover Interaction: Launch Particle & Show Bubble ---
+        const interactiveElements = document.querySelectorAll('a, button, .service-card, .project-card, .cool-button');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cornerLumo.classList.add('lumo-gasping');
+                
+                // Add recoil animation
+                cornerLumo.classList.add('lumo-launching');
+                setTimeout(() => cornerLumo.classList.remove('lumo-launching'), 300);
+
+                // Launch particle after a slight delay to sync with recoil
+                setTimeout(() => launchParticle(el), 100);
+
+                // Show bubble for service cards
+                if (el.classList.contains('service-card') && serviceDialogues[el.id] && bubble && bubbleText) {
+                    bubbleText.textContent = serviceDialogues[el.id];
+                    bubble.classList.add('visible');
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                cornerLumo.classList.remove('lumo-gasping');
+                if (bubble) {
+                    bubble.classList.remove('visible');
+                }
+            });
+        });
+
+        // --- Click Interaction ---
+        cornerLumo.addEventListener('click', () => {
+            cornerLumo.classList.add('lumo-eyes-closed');
+            setTimeout(() => {
+                desktopNav.classList.toggle('-translate-y-full');
+                setTimeout(() => {
+                    cornerLumo.classList.remove('lumo-eyes-closed');
+                }, 300);
+            }, 200);
+        });
+    }
+
+    async function startHeroAnimations() {
+        const dynamicTextEl = document.getElementById('hero-dynamic-text');
+        const staticTextEl = document.getElementById('hero-static-text');
+        if (!dynamicTextEl || !staticTextEl) return;
+        const hour = new Date().getHours();
+        staticTextEl.textContent = `${hour < 5 || hour >= 18 ? "Bonsoir," : "Bonjour,"} je suis Karim, `; 
+        const roles = [
+            { text: "développeur full-stack.", font: "'Space Grotesk', sans-serif" },
+            { text: "designer d’expériences.", font: "'Montserrat', sans-serif" },
+            { text: "plume & curiosité numérique.", font: "'Lora', serif" },
+            { text: "créateur infatigable.", font: "'Oswald', sans-serif" }
+        ];
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+        async function typePhrase(role) {
+            dynamicTextEl.style.fontFamily = role.font;
+            const scrambleChars = "!<>-_/[]{}â€”=+*#?_éàç";
+            for (let i = 0; i < role.text.length; i++) {
+                const targetChar = role.text[i];
+                if (targetChar === ' ') {
+                    dynamicTextEl.textContent += ' ';
+                    continue;
+                }
+                let scrambleIteration = 0;
+                await new Promise(resolve => {
+                    const interval = setInterval(() => {
+                        dynamicTextEl.textContent = role.text.substring(0, i) + scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+                        if (++scrambleIteration >= 5) {
+                            clearInterval(interval);
+                            dynamicTextEl.textContent = role.text.substring(0, i) + targetChar;
+                            resolve();
+                        }
+                    }, 40);
+                });
+            }
+        }
+        async function deletePhrase() {
+            for (let i = dynamicTextEl.textContent.length; i > 0; i--) {
+                dynamicTextEl.textContent = dynamicTextEl.textContent.substring(0, i - 1);
+                await sleep(30);
+            }
+        }
+        let roleIndex = 0;
+        while (true) {
+            await typePhrase(roles[roleIndex]);
+            await sleep(2500);
+            await deletePhrase();
+            await sleep(500);
+            roleIndex = (roleIndex + 1) % roles.length;
+        }
+    }
+
+    function setupCursorGlow() {
+        if (!cursorGlow) return;
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = `${e.clientX}px`;
+            cursorGlow.style.top = `${e.clientY}px`;
+            cursorGlow.classList.add('active');
+        });
+        document.addEventListener('mouseleave', () => {
+            cursorGlow.classList.remove('active');
+            cursorGlow.classList.remove('is-near-target');
+        });
+        const pulseTargets = document.querySelectorAll('a, button, .project-card, .service-card, .cool-button, .hero-cta-primary');
+        pulseTargets.forEach((el) => {
+            el.addEventListener('mouseenter', () => cursorGlow.classList.add('is-near-target'));
+            el.addEventListener('mouseleave', () => cursorGlow.classList.remove('is-near-target'));
+        });
+    }
+
+    function setupHeroParallax() {
+        const heroSection = document.getElementById('hero');
+        const heroContent = document.getElementById('hero-parallax-content');
+        if (!heroSection || !heroContent) return;
+        const applyParallax = () => {
+            const rect = heroSection.getBoundingClientRect();
+            const progress = Math.max(0, Math.min(1, -rect.top / rect.height));
+            heroContent.style.transform = `translateY(${progress * -80}px) scale(${1 - progress * 0.5}) rotateX(${progress * 5}deg)`;
+            heroContent.style.opacity = 1 - progress;
+        };
+        window.addEventListener('scroll', applyParallax);
+        applyParallax();
+    }
+
+    function setupParallax() {
+        const parallaxContent = document.getElementById('hero-parallax-content');
+        if (!parallaxContent) return;
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            // Apply this only if not scrolling through the hero section for performance
+            if (window.scrollY < window.innerHeight) {
+                 parallaxContent.style.transform = `rotateY(${x * 3}deg) rotateX(${-y * 3}deg) translateZ(0)`;
+            }
+        });
+    }
+
+    function setupIntersectionObserver() {
+        const sections = document.querySelectorAll('main > section:not(#hero)');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const children = entry.target.querySelectorAll('.fade-in-slide-up');
+                    children.forEach((child, index) => {
+                        setTimeout(() => { child.classList.add('is-visible'); }, index * 150);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        sections.forEach(section => { observer.observe(section); });
+    }
+
+    function setupProjectsSection() {
+        const projectsData = [
+            { id: "project-1", title: "Portfolio Personnel", description: "Un portfolio interactif avec des animations modernes, construit avec les dernières technologies du web.", image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800", tags: ["JavaScript", "TailwindCSS", "Three.js"], link: "#" },
+            { id: "project-2", title: "App Gestion de Tâches", description: "Application web complète pour organiser les tâches avec une interface glisser-déposer intuitive.", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800", tags: ["React", "Node.js", "MongoDB"], link: "#" },
+            { id: "project-3", title: "Refonte E-commerce", description: "Amélioration de l'UX/UI d'une boutique en ligne pour augmenter la conversion et l'engagement.", image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800", tags: ["Figma", "UX Research", "Vue.js"], link: "#" },
+            { id: "project-4", title: "Bot WhatsApp", description: "Bot intelligent utilisant le traitement du langage naturel pour automatiser le support client 24/7.", image: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?w=800", tags: ["Python", "NLP", "Docker"], link: "#" },
+            { id: "project-5", title: "Plateforme de Blogging", description: "Développement d'une plateforme de blogging avec un éditeur riche et une authentification sécurisée.", image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800", tags: ["Vue.js", "Firebase", "Markdown"], link: "#" },
+            { id: "project-6", title: "Audit de Sécurité", description: "Analyse complète et renforcement de la sécurité d'une application web contre les vulnérabilités OWASP.", image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800", tags: ["Sécurité", "Node.js", "Pentesting"], link: "#" }
+        ];
+        const container = document.getElementById('projects-grid-content');
+        if (!container) return;
+        const bentoClasses = ["md:col-span-3", "md:col-span-3", "md:col-span-2", "md:col-span-4", "md:col-span-4", "md:col-span-2"];
+        container.innerHTML = projectsData.map((p, i) => `
+            <div class="project-card ${bentoClasses[i % bentoClasses.length]}">
+                <img src="${p.image}" alt="${p.title}" class="project-card-img">
+                <div class="project-card-content">
+                    <h3 class="text-xl font-bold text-white">${p.title}</h3>
+                    <p class="text-sm text-gray-400 mt-1">${p.description}</p>
+                </div>
+                <div class="project-card-hover-content">
+                    <div class="flex flex-wrap justify-center gap-2 mb-6">
+                        ${p.tags.map(tag => `<span class="bg-gray-900/50 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full border border-blue-800">${tag}</span>`).join('')}
+                    </div>
+                    <a href="${p.link}" target="_blank" class="cool-button">
+                        Consulter <i class="ri-arrow-right-line ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        `).join('');
+    }
+    // =======================================================================================
+    // New Footer Logic
+    // =======================================================================================
+    function setupFooterQuotes() {
+        const quoteElement = document.getElementById('quote-display');
+        if (!quoteElement) return;
+
+        const quotes = [
+            "La meilleure façon de prédire l'avenir, c'est de le créer.",
+            "La simplicité est la sophistication suprême.",
+            "Le code, c'est comme l'humour. Quand on doit l'expliquer, c'est que c'est mauvais.",
+            "Le seul moyen de faire du bon travail est d'aimer ce que vous faites.",
+            "Ne cherchez pas à être un homme de succès, mais plutôt un homme de valeur."
+        ];
+
+        let currentQuoteIndex = -1;
+
+        function displayRandomQuote() {
+            let randomIndex = Math.floor(Math.random() * quotes.length);
+            if (randomIndex === currentQuoteIndex) {
+                randomIndex = (randomIndex + 1) % quotes.length;
+            }
+            currentQuoteIndex = randomIndex;
+
+            quoteElement.style.opacity = 0;
+            setTimeout(() => {
+                quoteElement.textContent = `« ${quotes[randomIndex]} »`;
+                quoteElement.style.opacity = 1;
+            }, 300);
+        }
+
+        setTimeout(displayRandomQuote, 2500);
+        setInterval(displayRandomQuote, 10000);
+    }
+    // =======================================================================================
+    // INITIALIZATION
+    // =======================================================================================
+    function initializeSite() {
+        if (motionQuery.matches) {
+            if(introOverlay) introOverlay.style.display = 'none';
+            if(mainContent) mainContent.style.opacity = '1';
+            if(body) body.classList.remove('intro-active');
+            if(cornerLumo) cornerLumo.classList.add('visible');
+            markSiteRevealed();
+            startHeroAnimations();
+        } else {
+            runIntroSequence();
+            if(enterButton) enterButton.addEventListener('click', transitionToSite, { once: true });
+        }
+
+        // Macbook animations
+        updateClock();
+        setInterval(updateClock, 1000);
+        setTimeout(typewriterEffect, 1000);
+        changeWelcomeText();
+
+        // Page sections setup
+        setupServicesSection();
+        setupProjectsSection();
+        setupProjectsRevealAndSpotlight();
+        setupAboutScrollytelling();
+        setupFooterQuotes();
+        setupTestimonialsSection();
+        setupContactSection();
+
+        // Global effects
+        setupSectionScrollReveal();
+        setupMagneticCTA();
+        setupHeroScrollCue();
+        setupHeroCursorEasterEgg();
+        setupCornerLumo();
+        setupCursorGlow();
+        setupHeroParallax();
+        setupParallax();
+        setupIntersectionObserver();
+    }
+
+    // --- Skip Intro on ESC key press ---
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && body.classList.contains('intro-active')) {
+            event.preventDefault();
+            transitionToSite();
+        }
+    });
+
+    function setupTestimonialsSection() {
+        const testimonialsData = [
+            {
+                avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                name: "Jean Dupont",
+                text: "Karim a transformé notre vision en une réalité digitale époustouflante. Son attention aux détails et sa créativité sont inégalées. Un vrai plaisir de travailler avec lui !"
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                name: "Sophie Martin",
+                text: "Professionnel, réactif et toujours à l'écoute. Karim a su capter l'essence de notre marque pour créer un site web qui dépasse toutes nos attentes. Je recommande vivement !"
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/men/78.jpg",
+                name: "Marc Dubois",
+                text: "J'ai été impressionné par la qualité du travail de Karim. Non seulement le résultat est magnifique, mais le processus a été fluide et transparent. Un expert dans son domaine."
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/women/65.jpg",
+                name: "Fatima Zahra",
+                text: "Karim a une capacité unique à résoudre des problèmes complexes avec des solutions élégantes. Notre application est plus performante et plus intuitive grâce à lui."
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/men/12.jpg",
+                name: "David Lee",
+                text: "Un développeur Full-Stack avec un œil de designer, c'est rare ! Karim a apporté une valeur ajoutée incroyable à notre projet. Hâte de collaborer à nouveau."
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/women/21.jpg",
+                name: "Léa Bernard",
+                text: "La communication avec Karim est excellente. Il comprend rapidement les besoins et propose des solutions innovantes. Notre site est désormais un modèle d'ergonomie."
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/men/50.jpg",
+                name: "Antoine G.",
+                text: "Karim a une approche très méthodique et créative. Il a su transformer mes idées floues en un produit concret et performant. Je suis ravi du résultat final et de son professionnalisme."
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/women/70.jpg",
+                name: "Chloé R.",
+                text: "Travailler avec Karim a été une expérience formidable. Sa capacité à comprendre les besoins du client et à les traduire en solutions techniques est impressionnante. Le support après livraison est également impeccable."
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/men/40.jpg",
+                name: "Youssef B.",
+                text: "Un véritable artiste du code ! Karim ne se contente pas de coder, il sculpte des expériences utilisateur. Mon projet a pris une toute autre dimension grâce à son expertise en UI/UX et son sens du détail."
+            },
+            {
+                avatar: "https://randomuser.me/api/portraits/women/80.jpg",
+                name: "Manon D.",
+                text: "J'avais besoin d'un site rapide et sécurisé, et Karim a livré bien au-delà de mes attentes. Son expertise en optimisation et sécurité est un atout majeur. Je le recommande sans hésiter pour tout projet web."
+            }
+        ];
+
+        const row1 = document.getElementById('testimonial-row-1');
+        const row2 = document.getElementById('testimonial-row-2');
+
+        if (!row1 || !row2) return;
+
+        function createTestimonialCard(testimonial) {
+            const card = document.createElement('div');
+            card.className = 'testimonial-card';
+            card.innerHTML = `
+                <div class="testimonial-card-header">
+                    <img src="${testimonial.avatar}" alt="${testimonial.name}" class="testimonial-avatar">
+                    <span class="testimonial-name">${testimonial.name}</span>
+                </div>
+                <p class="testimonial-text">${testimonial.text}</p>
+            `;
+            return card;
+        }
+
+        // Populate and clone cards for infinite scroll
+        function populateRow(rowElement, directionClass) {
+            testimonialsData.forEach(data => {
+                rowElement.appendChild(createTestimonialCard(data));
+            });
+            // Clone cards to ensure continuous scroll
+            const cards = Array.from(rowElement.children);
+            cards.forEach(card => {
+                rowElement.appendChild(card.cloneNode(true));
+            });
+            rowElement.classList.add(directionClass);
+        }
+
+        populateRow(row1, 'scroll-left');
+        populateRow(row2, 'scroll-right');
+
+        
+    }
+
+    function setupContactSection() {
+        const contactSection = document.getElementById('contact');
+        if (!contactSection) return;
+
+        const lumoContactChar = document.getElementById('lumo-contact-char');
+        const lumoContactSpeechBubble = document.getElementById('lumo-contact-speech-bubble');
+        const lumoContactSpeechText = document.getElementById('lumo-contact-speech-text');
+        const lumoContactPupils = document.querySelectorAll('.lumo-pupil-contact');
+        const lumoInteractiveArea = document.getElementById('lumo-contact-interactive-area');
+
+        const contactDialogues = [
+            "N'hésitez pas à me contacter !",
+            "Discutons de votre prochain projet !",
+            "Un message, et l'aventure commence."
+        ];
+
+        let currentDialogueIndex = 0;
+
+        function showNextContactDialogue() {
+            if (lumoContactSpeechText && lumoContactSpeechBubble) {
+                lumoContactSpeechText.textContent = contactDialogues[currentDialogueIndex];
+                lumoContactSpeechBubble.classList.add('visible');
+                currentDialogueIndex = (currentDialogueIndex + 1) % contactDialogues.length;
+            }
+        }
+
+        if (lumoContactChar) {
+            lumoContactChar.addEventListener('mouseenter', () => {
+                showNextContactDialogue();
+            });
+            lumoContactChar.addEventListener('mouseleave', () => {
+                if (lumoContactSpeechBubble) {
+                    lumoContactSpeechBubble.classList.remove('visible');
+                }
+            });
+        }
+
+        // Eye tracking for contact Lumo within its interactive area
+        if (lumoInteractiveArea) {
+            lumoInteractiveArea.addEventListener('mousemove', (e) => {
+                lumoContactPupils.forEach(pupil => {
+                    const eye = pupil.parentElement;
+                    const eyeRect = eye.getBoundingClientRect();
+                    const angle = Math.atan2(e.clientY - (eyeRect.top + eyeRect.height / 2), e.clientX - (eyeRect.left + eyeRect.width / 2));
+                    const distance = Math.min(eye.offsetWidth / 4, Math.hypot(e.clientX - (eyeRect.left + eyeRect.width / 2), e.clientY - (eyeRect.top + eyeRect.height / 2)) / 15);
+                    pupil.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+                });
+            });
+        }
+
+        // No roadmap drawing needed for this new layout
+    }
+
+    // Let's GO!
+    initializeSite();
+});
+    </script>
+</body>
+
+</html>
